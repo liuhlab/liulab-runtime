@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # update-env -- pull the latest lab packages, then refresh every pinned package.
 #
-# liulab-runtime pins the lab's own packages (seqforge, liulab-data, liulab-genome) by git URL with
-# no rev, so each tracks its repo's `main`. A push to any of those mains does NOT reach this
-# environment until the lock is re-resolved. This task does that in one sweep:
+# liulab-runtime pins the lab's own packages (seqforge, liulab-data, liulab-genome, liulab-paper)
+# by git URL with no rev, so each tracks its repo's `main`. A push to any of those mains does NOT
+# reach this environment until the lock is re-resolved. This task does that in one sweep:
 #
 #   1. report the locked commit vs. the latest `main` for each lab package
-#   2. `pixi update` the three lab packages -- re-resolves their git refs to the newest `main`
+#   2. `pixi update` the four lab packages -- re-resolves their git refs to the newest `main`
 #   3. `pixi update` everything else -- bumps conda/pypi packages within the pyproject constraints
 #
 # Run it via the pixi task (from the repo root):
@@ -22,7 +22,7 @@ set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" # .../liulab-runtime/scripts
 ROOT="$(cd "$HERE/.." && pwd)"                        # the repo root
 LOCK="$ROOT/pixi.lock"
-LAB_PKGS=(seqforge liulab-data liulab-genome)
+LAB_PKGS=(seqforge liulab-data liulab-genome liulab-paper)
 
 bold() { printf '\033[1m%s\033[0m\n' "$*"; }
 dim() { printf '\033[2m%s\033[0m\n' "$*"; }

@@ -84,6 +84,7 @@ snakemake-minimal = ">=8"
 [tool.pixi.feature.lab.pypi-dependencies]
 liulab-data = { git = "https://github.com/liuhlab/liulab-data.git" }
 liulab-genome = { git = "https://github.com/liuhlab/liulab-genome.git" }
+liulab-paper = { git = "https://github.com/liuhlab/liulab-paper.git" }
 seqforge = { git = "https://github.com/liuhlab/seqforge.git" }
 
 # ======================================================================
@@ -103,7 +104,7 @@ snakemake = "*"         # workflow management
 platforms = ["osx-64", "linux-64"]
 
 [tool.pixi.feature.align-rna.dependencies]
-star = "*"
+star = "2.7.11b.*"
 subread = "*"       # featureCounts — RNA-seq read summarization / gene counts
 
 # DNA-seq. chromap is fast for ATAC / Hi-C / ChIP-seq reads.
@@ -211,11 +212,12 @@ register-kernel = "python -m ipykernel install --user --name liulab-$PIXI_ENVIRO
 register-kernels = "bash scripts/register_all_kernels.sh"
 envs = "pixi workspace environment list"   # list environments and their contents
 lab = "jupyter lab --notebook-dir=$HOME"   # start in the user's home, not the runtime repo
-# Batch git across the lab stack (this repo + seqforge/liulab-data/liulab-genome as sibling
-# checkouts). `pixi run stack status`, `pixi run stack sync`, etc. See scripts/stack --help.
+# Batch git across the lab stack (this repo + seqforge/liulab-data/liulab-genome/liulab-paper as
+# sibling checkouts). `pixi run stack status`, `pixi run stack sync`, etc. See scripts/stack --help.
 stack = "bash scripts/stack"
-# Pull the latest lab packages (seqforge/liulab-data/liulab-genome track their `main`), then refresh
-# every other pinned package -- rewrites pixi.lock. See scripts/update-env.sh for the follow-up steps.
+# Pull the latest lab packages (seqforge/liulab-data/liulab-genome/liulab-paper track their `main`),
+# then refresh every other pinned package -- rewrites pixi.lock. See scripts/update-env.sh for
+# follow-up steps.
 update-env = "bash scripts/update-env.sh"
 
 [tool.pixi.feature.docs.tasks]

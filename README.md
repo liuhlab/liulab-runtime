@@ -49,23 +49,23 @@ Enter a specific one with `pixi shell -e align-rna`.
 
 ## Developing the lab stack together
 
-This repo pins the lab's own packages — `seqforge`, `liulab-data`, `liulab-genome` — so it is also the
-place to coordinate them during development. Clone them as **siblings** of this repo and one command
-sweeps git across all four:
+This repo pins the lab's own packages — `seqforge`, `liulab-data`, `liulab-genome`,
+`liulab-paper` — so it is also the place to coordinate them during development. Clone them as
+**siblings** of this repo and one command sweeps git across all five:
 
 ```bash
 pixi run stack status     # short status + branch for every repo
 pixi run stack sync       # fetch --all --prune, then status (the safe "where's everything" sweep)
 pixi run stack pull       # git pull --ff-only in each (never a surprise merge)
 pixi run stack push       # git push whatever you touched
-pixi run stack branch feat/x   # git switch -c feat/x in all four (start a cross-repo feature)
+pixi run stack branch feat/x   # git switch -c feat/x in all five (start a cross-repo feature)
 pixi run stack --help
 ```
 
 The repos stay independent — their own remotes, branches, and CI; this is a batch helper, **not** a
 superproject, and it tracks no submodule pointers. A sibling that isn't checked out is skipped rather
 than erroring, so it works fine on a machine that only has some of the repos. Open your editor at the
-parent `src/` directory to read and edit all four in one place.
+parent `src/` directory to read and edit all five in one place.
 
 Each package is pinned here by git URL (`[tool.pixi.pypi-dependencies]`), so a change reaches this
 environment once it lands on that package's `main`: commit + push it in its own repo (`stack push`
@@ -73,7 +73,7 @@ helps), then re-resolve the lock here. One task does the whole sweep:
 
 ```bash
 pixi run update-env       # report each lab package's locked vs. latest main, `pixi update` all
-                          # three to their newest main, then `pixi update` the rest of the stack
+                          # four to their newest main, then `pixi update` the rest of the stack
 ```
 
 It only rewrites `pixi.lock`; follow up with `pixi install` to apply it, then record the bump

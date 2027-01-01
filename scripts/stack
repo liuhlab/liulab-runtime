@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # stack -- batch git across the liulab stack (this repo + the lab packages it bundles).
 #
-# liulab-runtime is the one-stop environment that pins seqforge, liulab-data, and liulab-genome
-# together, so it is also the natural place to coordinate their *checkouts* during development. This
-# script fans one git command out over all four repos when they are cloned as siblings, so "what is
-# the state of everything" and "pull/push all" are one command instead of four. It is NOT a
-# superproject and tracks no submodule pointers -- each repo keeps its own remote, branches, and CI.
+# liulab-runtime is the one-stop environment that pins seqforge, liulab-data, liulab-genome, and
+# liulab-paper together, so it is also the natural place to coordinate their *checkouts* during
+# development. This script fans one git command out over all five repos when they are cloned as
+# siblings, so "what is the state of everything" and "pull/push all" are one command instead of
+# five. It is NOT a superproject and tracks no submodule pointers -- each repo keeps its own
+# remote, branches, and CI.
 #
 # Run it via the pixi task (from the repo root):
 #   pixi run stack status
@@ -18,19 +19,20 @@
 #     seqforge/                      <- siblings; any not checked out are skipped, not an error
 #     liulab-data/
 #     liulab-genome/
+#     liulab-paper/
 
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" # .../liulab-runtime/scripts
 ROOT="$(cd "$HERE/../.." && pwd)"                    # the parent dir where the repos are siblings
-REPOS=(seqforge liulab-data liulab-genome liulab-runtime)
+REPOS=(seqforge liulab-data liulab-genome liulab-paper liulab-runtime)
 
 bold() { printf '\033[1m%s\033[0m\n' "$*"; }
 dim() { printf '\033[2m%s\033[0m\n' "$*"; }
 
 usage() {
   cat <<'EOF'
-stack -- batch git across the liulab stack (seqforge, liulab-data, liulab-genome, liulab-runtime)
+stack -- batch git across the liulab stack (seqforge, liulab-data, liulab-genome, liulab-paper, liulab-runtime)
 
 usage: pixi run stack <command> [args]    (or: scripts/stack <command> [args])
 
