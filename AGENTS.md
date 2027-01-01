@@ -67,10 +67,11 @@ GLOSSARY.md       the words this repo uses
 
 ## The lab stack
 
-`pixi run stack` runs one git command across the four sibling checkouts (`liulab-runtime`,
-`seqforge`, `liulab-data`, `liulab-genome`) under one parent `src/`. It is a batch helper, not
-a superproject: never nest them as submodules. A lab package change reaches this repo once it
-is on that package's `main`; `pixi run update-env` then re-resolves the lock, on Linux.
+`pixi run stack` runs one git command across the five sibling checkouts (`liulab-runtime`,
+`seqforge`, `liulab-data`, `liulab-genome`, `liulab-paper`) under one parent `src/`. It is a
+batch helper, not a superproject: never nest them as submodules. A lab package change reaches this
+repo once it is on that package's `main`; `pixi run update-env` then re-resolves the lock, on
+Linux.
 
 ## Gates
 

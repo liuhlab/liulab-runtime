@@ -46,6 +46,6 @@ An image tag whose index names a child manifest the registry no longer holds, so
 cannot be pulled.
 
 **The stack**:
-This repo and the three lab packages it pins by git URL, `seqforge`, `liulab-data` and
-`liulab-genome`, checked out side by side under one parent folder.
+This repo and the four lab packages it pins by git URL, `seqforge`, `liulab-data`,
+`liulab-genome` and `liulab-paper`, checked out side by side under one parent folder.
 _Avoid_: monorepo, superproject
