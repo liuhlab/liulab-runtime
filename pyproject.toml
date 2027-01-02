@@ -135,6 +135,7 @@ pydeseq2 = { version = "==0.5.4", channel = "bioconda" }  # differential express
 celltypist = { version = "==1.7.0", channel = "bioconda" }  # automated cell-type annotation. cap: 1.7.1 needs anndata >0.12.10 (conflicts with lamindb's <=0.12.10)
 scipy = { version = "<1.17", channel = "conda-forge" }  # cap: lamindb requires scipy <1.17
 fsspec = { version = "<=2026.1.0", channel = "conda-forge" }  # cap: lamindb (s3fs) needs fsspec <=2026.1.0
+pyarrow = { version = ">=25.0.0,<26", channel = "conda-forge" }  # cap: liulab-data requires pyarrow >=25,<26
 # R (called from Python via rpy2)
 r-base = { version = "4.5.*", channel = "conda-forge" }  # R 4.5 / Bioconductor 3.22 stack
 rpy2 = { version = "==3.6.7", channel = "conda-forge" }  # Python <-> R bridge
